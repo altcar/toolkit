@@ -1,0 +1,21 @@
+{
+  "name": "Overleaf CE (custom GHCR image)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {
+      "privileged": true,
+      "moby": true,
+      "dockerDashComposeVersion": "latest"
+    }
+  },
+  "remoteUser": "root",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Overleaf CE",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "bash ${containerWorkspaceFolder}/.devcontainer/setup.sh",
+  "postStartCommand": "cd ${containerWorkspaceFolder} && bin/up -d"
+}
