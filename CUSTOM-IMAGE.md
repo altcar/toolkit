@@ -52,3 +52,18 @@ Open http://localhost/launchpad to create the first admin account.
   `OVERLEAF_BASE_TAG` to `ghcr.io/altcar/overleaf-base:<sha>` in `config/variables.env`.
 - Real Overleaf runs as a Linux multi-service stack (web, docstore, filestore, clsi,
   MongoDB, Redis). There is no supported native Windows `.exe`.
+
+## No-admin / portable option: GitHub Codespaces
+
+This fork includes `.devcontainer/devcontainer.json`. In GitHub, open
+`altcar/toolkit` â†’ **Code** â†’ **Codespaces** â†’ **Create codespace on master**.
+
+The devcontainer:
+- installs Docker inside the Codespace (Docker-in-Docker),
+- runs `bin/init`, points the toolkit at `ghcr.io/altcar/overleaf:main`,
+- binds Overleaf to port **8080** and forwards it,
+- starts the stack automatically.
+
+Then open the forwarded `http://localhost:8080/launchpad` in your browser to create
+the admin account. No local Docker install or admin rights are needed (a Codespaces
+plan with available minutes is required).
